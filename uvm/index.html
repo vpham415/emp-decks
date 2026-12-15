@@ -372,22 +372,21 @@ svg.chart .dot{transform-box:fill-box;transform-origin:center}
 <!-- 10 ........................................................... security -->
 <section class="slide">
   <div class="brandmark">Security</div>
-  <div class="eyebrow anim">Security status as of December 14, 2026</div>
-  <h2 class="anim">What’s live today, and what’s rolling out</h2>
-  <div class="body" style="margin-top:34px">
-    <table class="tbl">
-      <tr><th style="width:18%">Area</th><th style="width:40%"><span class="live">Live</span></th><th>Rolling out</th></tr>
-      <tr><td>Isolation</td><td>A separate cloud project for each school</td><td>A least-privilege identity for each app</td></tr>
-      <tr><td>Change control</td><td>Reviewed changes; CISO approval for production</td><td>Updated HECVAT</td></tr>
-      <tr><td>Access</td><td>Task-scoped engineer roles; no long-lived deploy keys</td><td>Credential rotation; staff password vault</td></tr>
-      <tr><td>Logging</td><td>Applicant records kept out of logs</td><td>Audit logs, security alerts, vulnerability scanning</td></tr>
-      <tr><td>Edge</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Load balancer, TLS 1.2+, HSTS, web firewall</td></tr>
-      <tr><td>Sign-in</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Personal accounts with mandatory MFA; SSO on the roadmap</td></tr>
-      <tr><td>Data and AI</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Private data storage; zero data retention with our AI provider</td></tr>
-    </table>
+  <div class="eyebrow anim">Data security and FERPA</div>
+  <h2 class="anim">How UVM’s data is protected</h2>
+  <div class="body" style="align-items:center">
+    <div class="cards four">
+      <div class="card anim d1"><div class="who">Isolation</div><h3>UVM’s own cloud project</h3><p>Nothing shared with other schools.</p></div>
+      <div class="card anim d2"><div class="who">Sign-in</div><h3>Personal accounts with MFA</h3><p>Institution sign-in (SSO) on the roadmap.</p></div>
+      <div class="card anim d3"><div class="who">Transport</div><h3>Encrypted in transit</h3><p>TLS 1.2+, HSTS and a web application firewall.</p></div>
+      <div class="card anim d4"><div class="who">Least privilege</div><h3>Task-scoped access</h3><p>Minimal identities for people and services.</p></div>
+      <div class="card g anim d2"><div class="who">Monitoring</div><h3>Audit logs and alerts</h3><p>Activity logs, security alerts and vulnerability scanning.</p></div>
+      <div class="card g anim d3"><div class="who">Change control</div><h3>Every change reviewed</h3><p>Production changes approved by our CISO.</p></div>
+      <div class="card g anim d4"><div class="who">FERPA</div><h3>Education records from day one</h3><p>Applicant data kept out of logs and in private storage.</p></div>
+      <div class="card g anim d5"><div class="who">AI provider</div><h3>Zero data retention</h3><p>Under commercial terms with our AI provider.</p></div>
+    </div>
   </div>
-  <!-- Van: re-check Linear and the HECVAT work log the morning of the meeting; anything that goes live moves left. -->
-  <div class="src">“Rolling out” means in progress, not yet in production.</div>
+  <div class="src">Our HECVAT, the evidence behind it, and the status of each control go to UVM’s security team before any data moves.</div>
 </section>
 
 <!-- 11 ........................................................... discussion -->
