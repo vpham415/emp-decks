@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMP-Intelligence for UVM · December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* EMP-Intelligence x UVM, December 2026.
+   Same stage and motion system as Pitch-Dec-2026 (1600x900 stage, .anim build-ins, drawn charts),
+   on a lighter ground: a lifted Vermont Slate instead of the near-black navy.
+   UVM colours from uvm.edu/stratcomm/brand/color-palette (read 2026-12-14):
+   Catamount Green #154734, Gold #FFD100, Vermont Slate #00313C, #489FDF, #DC582A, #F7F7F7.
+   Change the look here: every colour below is a variable. */
+:root{
+  --ink:#123E4A; --ink-2:#1A4C59; --ink-3:#0E3540;          /* lifted Vermont Slate ground */
+  --green:#154734; --green-lift:#3E9C74; --green-soft:#7FD1AA;
+  --gold:#FFD100; --gold-warm:#FFE36E; --gold-deep:#C9A400;
+  --sky:#7DBDEB; --coral:#F08A5D;
+  --cream:#F7F5EF; --cream-dim:#D5DEDF; --muted:#A9BCC0; --muted-deep:#86A0A6;
+  --card:rgba(255,255,255,.085); --card-2:rgba(255,255,255,.035);
+  --hair:rgba(255,209,0,.28); --hair-cool:rgba(247,245,239,.14);
+  --slide-w:1600px; --slide-h:900px;
+  --display:"Manrope","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--ink-3);color:var(--cream);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--ink-3)}
+#deck{position:absolute;left:50%;top:50%;width:var(--slide-w);height:var(--slide-h);transform-origin:center}
+
+.slide{position:absolute;inset:0;padding:76px 96px 96px;display:none;flex-direction:column;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(1100px 760px at 92% -18%, rgba(62,156,116,.42), transparent 64%),
+    radial-gradient(860px 640px at -10% 112%, rgba(255,209,0,.10), transparent 62%),
+    linear-gradient(165deg,var(--ink-2) 0%,var(--ink) 55%,var(--ink-3) 100%)}
+.slide.active{display:flex}
+.slide::before{content:"";position:absolute;left:96px;right:96px;top:192px;height:1px;z-index:0;
+  background:linear-gradient(90deg,var(--hair),rgba(255,209,0,.04) 62%,transparent);transform:scaleX(0);transform-origin:left}
+.slide.active::before{animation:ruleIn .9s cubic-bezier(.22,.9,.28,1) .12s both}
+.slide::before{display:none} /* hairline off: two-line titles cross it */
+.slide.field{background:
+    radial-gradient(900px 700px at 85% 10%, rgba(255,209,0,.14), transparent 60%),
+    linear-gradient(160deg,#1F6A4F 0%,#185A43 45%,#123E4A 100%)}
+
+.brandmark{position:absolute;right:96px;top:78px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(169,188,192,.65);font-weight:600}
+.eyebrow{position:relative;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px;padding-left:38px}
+.eyebrow::before{content:"";position:absolute;left:0;top:.52em;width:26px;height:2px;background:var(--gold);border-radius:2px}
+h1{font-family:var(--display);font-weight:600;font-size:78px;line-height:1.04;letter-spacing:-.03em;color:#fff}
+h2{font-family:var(--display);font-weight:600;font-size:48px;line-height:1.12;letter-spacing:-.022em;color:#fff;max-width:32ch}
+h2 em, h1 em{font-style:normal;color:var(--gold-warm)}
+.lede{font-size:26px;line-height:1.48;color:var(--cream-dim);max-width:46ch;font-weight:350}
+.rule{width:110px;height:3px;background:var(--gold);margin:34px 0 30px;border-radius:2px}
+.slide.active .rule{animation:ruleIn .8s cubic-bezier(.22,.9,.28,1) .3s both;transform-origin:left}
+.byline{font-size:19px;color:var(--muted);line-height:1.75}
+.byline b{color:var(--cream);font-weight:600}
+
+.body{flex:1;display:flex;gap:56px;margin-top:48px;min-height:0;position:relative}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.col.top{justify-content:flex-start}
+
+ul.points{list-style:none}
+ul.points li{position:relative;padding-left:36px;margin-bottom:20px;font-size:21px;line-height:1.45;color:var(--cream-dim);font-weight:350;max-width:44ch}
+ul.points li::before{content:"";position:absolute;left:0;top:.72em;width:22px;height:2px;background:var(--gold);border-radius:2px}
+ul.points li b{color:#fff;font-weight:600}
+
+.src{position:absolute;left:96px;right:96px;bottom:34px;z-index:2;font-size:12.5px;color:var(--muted-deep);line-height:1.55;border-top:1px solid var(--hair-cool);padding-top:12px;max-width:130ch}
+.src i{color:var(--muted)}
+.tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;letter-spacing:.08em;font-weight:700;vertical-align:1px;margin-left:4px}
+.tag.r{background:rgba(127,209,170,.18);color:var(--green-soft)}
+.tag.d{background:rgba(125,189,235,.18);color:var(--sky)}
+.tag.e{background:rgba(240,138,93,.18);color:var(--coral)}
+
+/* stats */
+.stats{display:flex;align-items:flex-start;width:100%}
+.stat{flex:1;padding-right:34px;margin-right:34px;border-right:1px solid var(--hair-cool)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat .n{font-family:var(--display);font-weight:600;font-size:72px;line-height:.95;letter-spacing:-.04em;color:var(--gold-warm);font-variant-numeric:tabular-nums lining-nums}
+.stat .n.g{color:var(--green-soft)} .stat .n.c{color:var(--coral)} .stat .n.w{color:#fff}
+.stat .l{font-size:16px;color:var(--muted);margin-top:14px;line-height:1.42;max-width:22ch}
+.stats.small .stat .n{font-size:54px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%}
+.cards.two{grid-template-columns:repeat(2,1fr)} .cards.four{grid-template-columns:repeat(4,1fr);gap:20px}
+.card{position:relative;background:linear-gradient(158deg,var(--card),var(--card-2));border-radius:6px;padding:30px 28px 28px;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px var(--hair-cool),0 22px 46px -24px rgba(0,0,0,.55)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(255,209,0,0));border-radius:6px 6px 0 0}
+.card.g::before{background:linear-gradient(90deg,var(--green-soft),rgba(127,209,170,0))}
+.card.lead{background:linear-gradient(158deg,rgba(255,209,0,.16),rgba(255,209,0,.04) 60%,var(--card-2))}
+.card .who{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:700}
+.card.g .who{color:var(--green-soft)}
+.card h3{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.18;color:#fff;letter-spacing:-.012em;margin-bottom:10px}
+.card p{font-size:17.5px;line-height:1.52;color:var(--cream-dim);font-weight:350}
+.card p b{color:#fff;font-weight:600}
+.card .big{font-family:var(--display);font-weight:600;font-size:46px;letter-spacing:-.03em;color:var(--gold-warm);margin:4px 0 8px;line-height:1}
+.card ul{list-style:none;margin-top:4px}
+.card ul li{font-size:17px;line-height:1.45;color:var(--cream-dim);padding:6px 0;border-bottom:1px solid rgba(247,245,239,.07)}
+.card ul li:last-child{border-bottom:none}
+.card ul li b{color:#fff;font-weight:600}
+.cards.four .card h3{font-size:23px}
+.cards.four .card p{font-size:16.5px}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:10px;width:100%}
+.pipe .card{flex:1;padding:22px 16px 18px}
+.pipe .card h3{font-size:21px;min-height:2.4em}
+.pipe .card ul li{font-size:15.5px;padding:5px 0}
+.pipe .arrow{align-self:center;font-size:26px;color:var(--gold);flex:0 0 auto}
+.pipe .foot{margin-top:auto;padding-top:12px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-warm);font-weight:600;line-height:1.4}
+.ai{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;font-size:10.5px;letter-spacing:.1em;color:#0E3540;background:var(--gold-warm);vertical-align:2px}
+svg.loop{width:100%;display:block}
+svg.loop path{fill:none;stroke:var(--gold);stroke-width:2;opacity:.8}
+svg.loop text{font-family:var(--sans);font-size:18px;fill:var(--cream-dim)}
+
+/* tables */
+table.tbl{width:100%;border-collapse:collapse}
+table.tbl th{text-align:left;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;padding:0 22px 12px 0;border-bottom:1px solid var(--hair)}
+table.tbl td{padding:10px 22px 10px 0;border-bottom:1px solid rgba(247,245,239,.08);color:var(--cream-dim);font-size:16.5px;line-height:1.4;vertical-align:top}
+table.tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+table.tbl td b{color:#fff;font-weight:600}
+.live{color:var(--green-soft);font-weight:700}
+.prog{color:var(--gold-warm);font-weight:700}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+.tl .card{padding:22px 20px 20px}
+.tl .when{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-warm);font-weight:700;margin-bottom:8px}
+.tl .card p{font-size:16px}
+
+/* demo placeholders */
+.shot{position:relative;border:2px dashed rgba(255,227,110,.55);border-radius:8px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--gold-warm);font-size:16px;line-height:1.5;font-weight:600}
+.shot small{display:block;color:var(--muted);font-weight:400;margin-top:6px;font-size:13.5px}
+.shot img{max-width:100%;max-height:100%;display:block;border-radius:4px}
+.shot.has{border:none;background:none;padding:0}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(255,209,0,.16);color:var(--gold-warm);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+
+/* asks */
+.asks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;width:100%}
+.ask h3{font-family:var(--display);font-weight:600;font-size:25px;color:#fff;margin-bottom:6px}
+.ask p{font-size:18px;color:var(--cream-dim);line-height:1.5;font-weight:350}
+.banner{margin-top:auto;font-family:var(--display);font-size:26px;color:var(--gold-warm);font-weight:600}
+
+/* charts */
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg.chart text{font-family:var(--sans);font-size:16px;fill:var(--muted)}
+svg.chart .grid{stroke:rgba(247,245,239,.12);stroke-width:1}
+svg.chart .cap{font-size:13px;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted);font-weight:600}
+svg.chart .val{font-family:var(--display);font-weight:600}
+svg.chart .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.slide.active svg.chart .bar{animation:grow .75s cubic-bezier(.2,.85,.3,1) both}
+svg.chart .hbar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+.slide.active svg.chart .hbar{animation:growx .8s cubic-bezier(.2,.85,.3,1) both}
+svg.chart .draw{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active svg.chart .draw{animation:draw 1.8s cubic-bezier(.45,.1,.3,1) both}
+svg.chart .late{opacity:0}
+.slide.active svg.chart .late{animation:fade .6s ease both}
+svg.chart .dot{opacity:0}
+.slide.active svg.chart .dot{animation:pop .45s cubic-bezier(.2,.9,.3,1.4) both}
+
+/* motion */
+@keyframes ruleIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes maskUp{from{opacity:0;transform:translateY(34px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -8% 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{to{transform:scaleY(1)}}
+@keyframes growx{to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+svg.chart .dot{transform-box:fill-box;transform-origin:center}
+.slide.active h1,.slide.active h2{animation:maskUp .8s cubic-bezier(.2,.85,.3,1) .08s both}
+.slide.active .anim{animation:rise .65s cubic-bezier(.18,.86,.32,1) both}
+.slide.active .d1{animation-delay:.18s}.slide.active .d2{animation-delay:.3s}.slide.active .d3{animation-delay:.42s}
+.slide.active .d4{animation-delay:.54s}.slide.active .d5{animation-delay:.66s}.slide.active .d6{animation-delay:.78s}
+.slide.active table.tbl tr{animation:rise .55s cubic-bezier(.18,.86,.32,1) both}
+.slide.active table.tbl tr:nth-child(2){animation-delay:.15s}.slide.active table.tbl tr:nth-child(3){animation-delay:.22s}
+.slide.active table.tbl tr:nth-child(4){animation-delay:.29s}.slide.active table.tbl tr:nth-child(5){animation-delay:.36s}
+.slide.active table.tbl tr:nth-child(6){animation-delay:.43s}.slide.active table.tbl tr:nth-child(7){animation-delay:.5s}
+.slide.active table.tbl tr:nth-child(8){animation-delay:.57s}.slide.active table.tbl tr:nth-child(9){animation-delay:.64s}
+
+/* in-slide steps: an element with data-s appears on that arrow press */
+[data-s]{opacity:0;transition:opacity .5s ease}
+[data-s].on{opacity:1}
+
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:3px;z-index:60;width:0;background:linear-gradient(90deg,var(--green-lift),var(--gold));transition:width .5s cubic-bezier(.3,.9,.3,1)}
+#counter{position:fixed;right:26px;bottom:16px;z-index:60;font-size:12px;color:var(--muted-deep);letter-spacing:.2em;font-variant-numeric:tabular-nums}
+#hint{position:fixed;left:26px;bottom:16px;z-index:60;font-size:12px;color:rgba(134,160,166,.75);letter-spacing:.1em}
+#stephint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;font-size:12px;letter-spacing:.14em;color:var(--gold);opacity:0;transition:opacity .3s}
+#stephint.show{opacity:.85}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.active *,.slide.active::before{animation:none!important}
+  svg.chart .bar,svg.chart .hbar{transform:none} svg.chart .draw{stroke-dashoffset:0} svg.chart .late,svg.chart .dot{opacity:1}
+}
+
+/* print / PDF: every slide on its own 1600x900 page, in its final state */
+@page{size:1600px 900px;margin:0}
+@media print{
+  html,body{overflow:visible;height:auto;background:var(--ink-3)}
+  #stage{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{display:flex!important;position:relative;width:1600px;height:900px;break-after:page;page-break-after:always}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .slide::before{transform:none}
+  svg.chart .bar,svg.chart .hbar{transform:none} svg.chart .draw{stroke-dashoffset:0}
+  svg.chart .late,svg.chart .dot,[data-s]{opacity:1!important}
+  #bar,#counter,#hint,#stephint{display:none}
+  .card{box-shadow:none!important;outline:1px solid rgba(247,245,239,.14)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<!-- EMP-Intelligence x UVM, 2026-12-16. Slide copy lives here; build_deck.py fills the double-brace tokens
+     from the FIG table (every token traces to Vermont-Numbers.md) and inlines css/js.
+     Don't type a number into this file: add it to FIG in build_deck.py with its Numbers.md section. -->
+
+<!-- 1 ............................................................ title -->
+<section class="slide plain">
+  <div class="eyebrow anim">EM-Powerhouse · EMP-Intelligence · December 2026</div>
+  <h1 class="anim">Shaping UVM’s class<br>from the <em>application read</em></h1>
+  <div class="rule anim"></div>
+  <div class="lede anim d2">Who will come, who will stay, and where each student fits. Answered from UVM’s own history.</div>
+  <div class="byline anim d3" style="margin-top:36px"><b>Prepared for the University of Vermont</b><br>Demo meeting · Wednesday, December 16, 2026</div>
+</section>
+
+<!-- 2 ............................................................ funnel -->
+<section class="slide">
+  <div class="brandmark">Your numbers</div>
+  <div class="eyebrow anim">UVM’s Fall 2025 first-year class</div>
+  <h2 class="anim">Out-of-state admits enroll at little more than a third of the in-state rate</h2>
+  <div class="body">
+    <div class="col" style="flex:1.15"><div data-chart="residency"></div></div>
+    <div class="col" style="flex:0 0 33%">
+      <div class="stats small anim d2" style="flex-direction:column;gap:26px">
+        <div class="stat" style="border:none;margin:0;padding:0"><div class="n">80%</div><div class="l">of first-years are from out of state <span class="tag r">R</span></div></div>
+        <div class="stat" style="border:none;margin:0;padding:0"><div class="n w">≈167</div><div class="l">students per point of out-of-state yield <span class="tag d">D</span></div></div>
+      </div>
+      <ul class="points anim d4" style="margin-top:26px"><li>25,434 applied, 18,576 admitted, 2,810 enrolled.</li></ul>
+    </div>
+  </div>
+  <div class="src">UVM Common Data Set 2025-26, C1 (Fall 2025, by address at time of application) and F1 (out-of-state share of first-years, international excluded). Yields, and 167 students per point (16,695 out-of-state admits × 1%), are EMP arithmetic on those counts: our read of your published numbers, which you can correct in five minutes. R = reported, D = derived.</div>
+</section>
+
+<!-- 3 ............................................................ trend -->
+<section class="slide">
+  <div class="brandmark">Your numbers</div>
+  <div class="eyebrow anim">Twelve years of UVM’s funnel</div>
+  <h2 class="anim">In 2025, UVM admitted 854 more students to enroll 2 more</h2>
+  <div class="body">
+    <div class="col" style="flex:1"><div data-chart="funnel"></div></div>
+    <div class="col" style="flex:0 0 29%">
+      <ul class="points">
+        <li class="anim d2">Fall 2024: <b>17,722</b> admits, <b>2,808</b> enrolled. Fall 2025: <b>18,576</b> admits, <b>2,810</b> enrolled.</li>
+        <li class="anim d3">Yield peaked at <b>20%</b> in 2019. It has fallen from <b>18%</b> in 2021 to <b>15.1%</b>.</li>
+        <li class="anim d4">Admitting more no longer adds students. Knowing which admits can still be moved is worth more.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">IPEDS Admissions files, first-time degree-seeking students, Fall 2014–2023 (2023 provisional). UVM Common Data Set 2024-25 and 2025-26, C1, for Fall 2024 and 2025. Yield is enrolled ÷ admitted (EMP arithmetic). 18,576 − 17,722 = 854; 2,810 − 2,808 = 2.</div>
+</section>
+
+<!-- 4 ............................................................ feeders -->
+<section class="slide">
+  <div class="brandmark">The pool</div>
+  <div class="eyebrow anim">Where UVM’s class comes from</div>
+  <h2 class="anim">New York, UVM’s second-largest source, graduates a quarter fewer seniors by 2041</h2>
+  <div class="body">
+    <div class="col" style="flex:1"><div data-chart="feeders"></div></div>
+    <div class="col" style="flex:0 0 25%">
+      <ul class="points">
+        <li class="anim d2">Massachusetts, New York, New Jersey, Connecticut and Pennsylvania send <b>61%</b> of UVM’s out-of-state freshmen.</li>
+        <li class="anim d3">Vermont’s own graduates fall <b>15%</b>; the Northeast, <b>17%</b>.</li>
+        <li class="anim d4">The out-of-state class is decided in other states’ high schools, against their flagships.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">WICHE, <i>Knocking at the College Door</i>, 11th ed. (December 2024): projected change, class of 2025 to class of 2041. Sender states: IPEDS Residence and Migration, first-time freshmen, Fall 2022, the newest year NCES has released (1,509 of 2,463 out-of-state freshmen). EMP arithmetic.</div>
+</section>
+
+<!-- 5 ............................................................ goals -->
+<section class="slide">
+  <div class="brandmark">What matters to UVM</div>
+  <div class="eyebrow anim">What a smaller, more distant pool changes</div>
+  <h2 class="anim">Four questions decide UVM’s class</h2>
+  <div class="body" style="align-items:center">
+    <div class="cards four">
+      <div class="card lead anim d1"><div class="who">Yield and fit</div><h3>Who will come from away?</h3><div class="big">13.3%</div><p>out-of-state yield, against <b>36.4%</b> in-state. Which out-of-state admits fit UVM, which were never coming, and which can still be moved.</p></div>
+      <div class="card anim d2"><div class="who">Retention and transfer-out</div><h3>Who will stay?</h3><div class="big">89%</div><p>of first-years return for a second year. A student who stays four years is worth four times one who leaves. Flag risk at deposit, not at midterm.</p></div>
+      <div class="card g anim d3"><div class="who">Class shaping</div><h3>Where does each student fit?</h3><div class="big" style="color:var(--green-soft)">By college</div><p>Seats by college and school, the Honors College, and the in-state and out-of-state mix, set together and seen before you commit.</p></div>
+      <div class="card g anim d4"><div class="who">The human read</div><h3>Is every file read the same way?</h3><div class="big" style="color:var(--green-soft)">Important</div><p>is how UVM rates the essay and the letters. Your readers own the read. AI is the second reader that keeps the bar steady.</p></div>
+    </div>
+  </div>
+  <div class="src">UVM CDS 2025-26: C1 (yields, EMP arithmetic), B22 (89.36% of the Fall 2024 cohort enrolled in Fall 2025; 89.24% a year earlier, CDS 2024-25), C7 (application essay and recommendations rated “Important”).</div>
+</section>
+
+<!-- 6 ............................................................ plan -->
+<section class="slide" data-steps="6">
+  <div class="brandmark">The plan</div>
+  <div class="eyebrow anim">One picture</div>
+  <h2 class="anim">From UVM’s files to answers back in Slate</h2>
+  <div class="body" style="flex-direction:column;justify-content:center;gap:12px">
+    <div class="pipe">
+      <div class="card" data-s="1"><div class="who">1 · Your data</div><h3>UVM’s files</h3><ul><li>Slate: inquiries to deposits</li><li>Student records: grades, retention</li><li>Essays, letters, Honors files</li><li>Clearinghouse: where students went</li></ul><div class="foot">Already at UVM</div></div>
+      <div class="arrow" data-s="2">→</div>
+      <div class="card" data-s="2"><div class="who">2 · Isolated</div><h3>UVM’s own cloud project</h3><ul><li>Nothing shared with other schools</li><li>FERPA records from day one</li><li>Moves only after your review</li></ul><div class="foot">Set up for UVM</div></div>
+      <div class="arrow" data-s="3">→</div>
+      <div class="card" data-s="3"><div class="who">3 · Estimate</div><h3>Models on UVM’s history</h3><ul><li><b>Yield</b>, in-state and out</li><li><b>First-year GPA</b>, test-optional included</li><li><b>Retention</b> and transfer-out</li></ul><div class="foot">Backtested before use</div></div>
+      <div class="arrow" data-s="4">→</div>
+      <div class="card" data-s="4"><div class="who">4 · Read <span class="ai">AI</span></div><h3>Second reader</h3><ul><li>UVM’s rubric, Honors first</li><li>Evidence quoted for every score</li><li>Flags reader disagreement</li></ul><div class="foot">Your readers decide</div></div>
+      <div class="arrow" data-s="5">→</div>
+      <div class="card lead" data-s="5"><div class="who">5 · Shape</div><h3>Class Shaper</h3><ul><li>Seats by college</li><li>In-state and out-of-state targets</li><li>See the class before you admit it</li></ul><div class="foot">For leadership</div></div>
+    </div>
+    <svg class="loop" viewBox="0 0 1400 70" data-s="6"><path d="M1290 2 V28 H110 V8"/><path d="M101 17 L110 4 L119 17"/>
+      <text x="700" y="60" text-anchor="middle">Scores go back into Slate. Each cycle’s outcomes retrain the models.</text></svg>
+  </div>
+  <div class="src">AI does the reading at stage 4. The predictions at stage 3 are statistical models (penalized regressions) trained on UVM’s own past classes and tested on years they never saw.</div>
+</section>
+
+<!-- 7 ............................................................ reader -->
+<section class="slide">
+  <div class="brandmark">The plan</div>
+  <div class="eyebrow anim">Stage 4 · the file read</div>
+  <h2 class="anim">A person reads every file. AI is the second reader.</h2>
+  <div class="body" style="align-items:center">
+    <div class="cards">
+      <div class="card anim d1"><div class="who">Your standard</div><h3>UVM’s rubric, not ours</h3><p>Co-designed with your readers, starting with the Honors College, then calibrated against their past decisions. Every score quotes the passage behind it, so a reader can check it in seconds and overrule it.</p></div>
+      <div class="card anim d2"><div class="who">Earn trust first</div><h3>Shadow mode for a cycle</h3><p>The reader scores quietly beside your staff. We report agreement, and where the 50th file and the 500th got a different bar. Your readers decide whether it becomes a second read.</p></div>
+      <div class="card g anim d3"><div class="who">Equity, raised up front</div><h3>Polish is not merit</h3><p>A short, plain letter from an under-resourced high school is not a weak file. We test score gaps by school type before anything goes live, and the AI never makes an admission decision.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ............................................................ beta results -->
+<section class="slide">
+  <div class="brandmark">Evidence</div>
+  <div class="eyebrow anim">An EMP beta partner · measured on years the models never saw</div>
+  <h2 class="anim">What the models did on held-out data</h2>
+  <div class="body" style="gap:44px">
+    <div class="col" style="flex:1.05"><div data-chart="decile"></div></div>
+    <div class="col" style="flex:0 0 40%">
+      <div class="cards two" style="gap:16px">
+        <div class="card anim d2" style="padding:22px 20px"><div class="who">Yield ranking</div><div class="big">46% vs 1%</div><p>enrolled in the top and bottom tenth of predicted yield</p></div>
+        <div class="card anim d3" style="padding:22px 20px"><div class="who">Class-size forecast</div><div class="big">within 6%</div><p>of the actual class; the school’s old score was <b>42%</b> too high</p></div>
+        <div class="card anim d4" style="padding:22px 20px"><div class="who">First-year GPA</div><div class="big">89%</div><p>of predictions within one grade point (59% within half), for <b>1.7×</b> as many applicants</p></div>
+        <div class="card g anim d5" style="padding:22px 20px"><div class="who">Class shaping, simulated</div><div class="big" style="color:var(--green-soft)">15% → 31%</div><p>yield at the same class size, admit rate 90% → 42%. A simulation, not an outcome</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">An EMP beta partner, unnamed; percentages only. Yield: trained on four cycles, tested on the next (area under the curve 0.78). Class size: model trained on four cycles, projected the fifth within 5.7%; old score 42% over on the same class. GPA: trained on three entering classes, tested on the fourth; badly missed predictions about 30% fewer than the prior approach. Before go-live at UVM we run the same tests on UVM’s history and show you the agreement first.</div>
+</section>
+
+<!-- 9 ............................................................ live demo -->
+<section class="slide field plain">
+  <div class="eyebrow anim">Live demonstration</div>
+  <h1 class="anim" style="max-width:20ch">The Class Shaper and the application reader</h1>
+  <div class="rule anim"></div>
+  <ul class="points" style="max-width:62ch">
+    <li class="anim d2"><b>Class Shaper.</b> Set a minimum and maximum share of the class for each group (out-of-state, high ability, income, first-generation, and programs such as Engineering, Business, Arts &amp; Sciences and Nursing/Health) and see the admit class that meets them.</li>
+    <li class="anim d3"><b>Predicted enrollees and first-year GPA</b> for every admit, so the trade-offs show before decisions go out.</li>
+    <li class="anim d4"><b>Application reader.</b> A briefing for each file, filtered and sorted the way your readers work.</li>
+  </ul>
+</section>
+
+<!-- 10 ........................................................... security -->
+<section class="slide">
+  <div class="brandmark">Security</div>
+  <div class="eyebrow anim">Security status as of December 14, 2026</div>
+  <h2 class="anim">What’s live today, and what’s rolling out</h2>
+  <div class="body" style="margin-top:34px">
+    <table class="tbl">
+      <tr><th style="width:18%">Area</th><th style="width:40%"><span class="live">Live</span></th><th>Rolling out</th></tr>
+      <tr><td>Isolation</td><td>A separate cloud project for each school</td><td>A least-privilege identity for each app</td></tr>
+      <tr><td>Change control</td><td>Reviewed changes; CISO approval for production</td><td>Updated HECVAT</td></tr>
+      <tr><td>Access</td><td>Task-scoped engineer roles; no long-lived deploy keys</td><td>Credential rotation; staff password vault</td></tr>
+      <tr><td>Logging</td><td>Applicant records kept out of logs</td><td>Audit logs, security alerts, vulnerability scanning</td></tr>
+      <tr><td>Edge</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Load balancer, TLS 1.2+, HSTS, web firewall</td></tr>
+      <tr><td>Sign-in</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Personal accounts with mandatory MFA; SSO on the roadmap</td></tr>
+      <tr><td>Data and AI</td><td class="prog" style="font-weight:400;color:var(--muted)">—</td><td>Private data storage; zero data retention with our AI provider</td></tr>
+    </table>
+  </div>
+  <!-- Van: re-check Linear and the HECVAT work log the morning of the meeting; anything that goes live moves left. -->
+  <div class="src">“Rolling out” means in progress, not yet in production.</div>
+</section>
+
+<!-- 11 ........................................................... discussion -->
+<section class="slide field plain">
+  <h1 class="anim">Discussion</h1>
+  <div class="rule anim"></div>
+</section>
+
+</div></div>
+<div id="bar"></div><div id="counter"></div><div id="stephint"></div>
+<div id="hint">← → to move · F for full screen</div>
+<script>window.UVM = {"residency": [{"key": "in", "name": "In-state", "admits": 1491, "yield": 36.351441985244804}, {"key": "oos", "name": "Out-of-state", "admits": 16695, "yield": 13.345312967954479, "hi": true}, {"key": "intl", "name": "International", "admits": 390, "yield": 10.256410256410255}], "funnel": [{"year": 2014, "admits": 17797, "yield": 12.979715682418385}, {"year": 2015, "admits": 17907, "yield": 13.402579996649354}, {"year": 2016, "admits": 15495, "yield": 16.10842207163601}, {"year": 2017, "admits": 14777, "yield": 17.8791364959058}, {"year": 2018, "admits": 14365, "yield": 17.6192133658197}, {"year": 2019, "admits": 12943, "yield": 20.36622112338716}, {"year": 2020, "admits": 13244, "yield": 18.778314708547267}, {"year": 2021, "admits": 16233, "yield": 18.061972525103187}, {"year": 2022, "admits": 18075, "yield": 16.597510373443985}, {"year": 2023, "admits": 16947, "yield": 17.08857024842155}, {"year": 2024, "admits": 17722, "yield": 15.844712786367227}, {"year": 2025, "admits": 18576, "yield": 15.127045650301465}], "wiche": [{"n": "Vermont", "v": [8376, 8547, 7931, 7822, 7419, 7408, 7404, 7174, 6789, 6547, 6158, 5988, 5977, 5789, 5765, 5551, 5807, 5851, 5534, 5587, 5457, 5518, 5514, 5818, 5460, 5747, 5504, 5269, 5207, 4971, 5246, 5168, 4921]}, {"n": "Massachusetts", "v": [75888, 75330, 74858, 75732, 77377, 76502, 74810, 75661, 77749, 78060, 79537, 78839, 78514, 78133, 75494, 74846, 76935, 77056, 75116, 73419, 73392, 72708, 73112, 72520, 72517, 74253, 73434, 71730, 71410, 68631, 71619, 71039, 69464]}, {"n": "New York", "v": [212162, 214507, 213200, 210233, 208765, 217594, 216535, 215217, 211258, 212104, 209688, 217586, 213993, 211853, 205042, 204640, 206184, 200655, 197739, 191957, 187033, 183242, 178772, 176574, 171125, 172657, 171389, 167999, 163257, 154244, 155760, 153751, 150533]}, {"n": "New Jersey", "v": [109433, 110891, 108165, 106858, 109590, 110097, 111654, 109982, 111844, 113367, 109961, 109108, 107755, 104131, 109314, 107977, 111084, 109903, 110204, 108582, 108730, 108465, 108500, 109449, 109597, 109825, 108372, 108394, 106310, 104634, 108509, 110011, 107973]}, {"n": "Connecticut", "v": [41201, 40996, 44813, 44698, 44797, 45430, 45097, 44837, 44726, 45216, 45222, 44901, 44540, 44962, 44185, 44149, 45634, 44448, 43502, 42638, 42437, 42528, 42391, 42838, 44273, 45136, 43091, 42453, 41920, 41169, 43898, 43364, 42405]}, {"n": "Pennsylvania", "v": [149321, 149776, 146650, 147295, 144535, 145240, 143426, 143901, 143567, 143842, 143645, 142186, 139193, 142275, 141089, 135355, 137304, 139630, 136906, 133397, 131764, 129575, 129241, 129238, 125240, 131165, 127318, 125042, 123302, 120066, 122448, 120066, 116928]}, {"n": "Northeast", "sub": "region", "v": [641902, 646038, 640631, 637277, 636325, 645463, 641043, 639412, 636465, 640773, 635246, 639518, 630607, 628124, 621474, 611665, 622857, 615670, 606023, 591042, 583824, 575812, 570981, 569111, 557851, 571019, 560662, 551786, 540650, 521342, 535494, 530362, 518267]}, {"n": "United States", "v": [3347948, 3421490, 3446268, 3453337, 3475016, 3497898, 3557045, 3607199, 3657868, 3732335, 3742958, 3755447, 3709547, 3752451, 3761489, 3763336, 3857783, 3841094, 3764007, 3688623, 3675987, 3643801, 3641127, 3665492, 3642164, 3726657, 3633730, 3565658, 3508531, 3382147, 3440434, 3443358, 3373947]}], "wiche_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041], "beta": {"dec_actual": [1.2, 2.6, 6.8, 5.4, 7.8, 13.7, 16.7, 25.1, 28.8, 46.4], "dec_pred": [2.5, 4.2, 5.5, 8.5, 11.3, 16.7, 20.0, 26.0, 31.9, 50.1]}};</script>
+<script>
+/* EMP-Intelligence x UVM deck: charts, in-slide steps, and slide runtime.
+   Data: window.UVM, written by build_deck.py from the figures in Vermont-Numbers.md.
+   Runtime and steps follow Pitch-Dec-2026/assets/runtime.js and steps.js. */
+
+/* ------------------------------------------------------------------ charts */
+(function(){
+  const D=window.UVM; if(!D) return;
+  const GOLD='#FFE36E', GOLDD='rgba(255,209,0,.42)', GREEN='#7FD1AA', CREAM='#D5DEDF', SKY='#7DBDEB', CORAL='#F08A5D';
+  const set=(k,h)=>document.querySelectorAll('[data-chart="'+k+'"]').forEach(e=>e.innerHTML=h);
+  const num=v=>Math.round(v).toLocaleString('en-US');
+  const svg=(w,h)=>`<svg viewBox="0 0 ${w} ${h}" class="chart" xmlns="http://www.w3.org/2000/svg">`;
+  const dl=s=>`animation-delay:${s.toFixed(2)}s`;
+
+  /* 1. Fall 2025 yield by residency: horizontal bars, admits printed beside */
+  (function(){
+    const rows=D.residency, W=1000, rh=104, T=40, L=230, R=230, H=T+rows.length*rh;
+    let s=svg(W,H)+`<text x="0" y="16" class="cap">Fall 2025 yield: enrolled ÷ admitted</text>`;
+    const max=40;
+    [0,10,20,30,40].forEach(t=>{const x=L+(W-L-R)*t/max;
+      s+=`<line class="grid" x1="${x}" x2="${x}" y1="${T}" y2="${H-6}"/><text x="${x}" y="${H+20}" text-anchor="middle">${t}%</text>`;});
+    rows.forEach((r,i)=>{const y=T+i*rh+18, w=(W-L-R)*r.yield/max, c=r.hi?GOLD:(r.key==='in'?GREEN:GOLDD);
+      s+=`<text x="${L-18}" y="${y+30}" text-anchor="end" style="font-size:20px;fill:#fff;font-weight:600">${r.name}</text>`;
+      s+=`<text x="${L-18}" y="${y+54}" text-anchor="end" style="font-size:14.5px">${num(r.admits)} admits</text>`;
+      s+=`<rect class="hbar" style="${dl(.3+i*.15)}" x="${L}" y="${y}" width="${w}" height="54" rx="3" fill="${c}"/>`;
+      s+=`<text class="val late" style="${dl(.9+i*.15)};font-size:34px;fill:${r.hi?GOLD:'#fff'}" x="${L+w+14}" y="${y+40}">${r.yield.toFixed(1)}%</text>`;});
+    set('residency', s+'</svg>');
+  })();
+
+  /* 2. Funnel trend: admits as bars, yield printed above each */
+  (function(){
+    const f=D.funnel, W=1000, H=470, L=78, R=20, T=46, B=56, n=f.length, max=20000;
+    const step=(W-L-R)/n, bw=step*.62, y=v=>T+(max-v)/max*(H-T-B);
+    let s=svg(W,H)+`<text x="${L}" y="16" class="cap">First-year admits, with the share who enrolled</text>`;
+    [0,5000,10000,15000,20000].forEach(t=>{s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-12}" y="${y(t)+5}" text-anchor="end">${num(t)}</text>`;});
+    f.forEach((r,i)=>{const cx=L+step*(i+.5), last=i>=n-2, c=last?GOLD:'rgba(255,209,0,.34)';
+      s+=`<rect class="bar" style="${dl(.25+i*.07)}" x="${cx-bw/2}" y="${y(r.admits)}" width="${bw}" height="${y(0)-y(r.admits)}" rx="2" fill="${c}"/>`;
+      s+=`<text x="${cx}" y="${H-B+26}" text-anchor="middle" style="font-size:15px">${r.year}</text>`;
+      s+=`<text class="late val" style="${dl(1.0+i*.07)};font-size:${last?24:18}px;fill:${last?GOLD:CREAM}" x="${cx}" y="${y(r.admits)-12}" text-anchor="middle">${r.yield.toFixed(0)}%</text>`;});
+    const x24=L+step*(n-2);
+    s+=`<line x1="${x24}" x2="${x24}" y1="${T}" y2="${H-B}" stroke="rgba(247,245,239,.35)" stroke-dasharray="4 6"/>`;
+    s+=`<text x="${x24+8}" y="${H-B-10}" style="font-size:13px;fill:#123E4A;font-weight:700">CDS →</text>`;
+    set('funnel', s+'</svg>');
+  })();
+
+  /* 3. High school graduates in UVM's feeder states, class of 2025 = 100 */
+  (function(){
+    const Y=D.wiche_years, i0=Y.indexOf(2020), i25=Y.indexOf(2025), x0=2020, x1=2041;
+    const W=1200, H=500, L=62, R=330, T=40, B=50, y0=68, y1=108;
+    const x=v=>L+(v-x0)/(x1-x0)*(W-L-R), y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+    const cols=[GOLD,'#F0A35D','#FF6B81','#7DBDEB','#B79AE0','#C3D36B',GREEN,CREAM];
+    let s=svg(W,H)+`<text x="${L}" y="14" class="cap">High school graduates, class of 2025 = 100</text>`;
+    for(let v=70; v<=100; v+=10) s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-12}" y="${y(v)+5}" text-anchor="end">${v}</text>`;
+    [2020,2025,2030,2035,2041].forEach(v=>{s+=`<text x="${x(v)}" y="${H-B+28}" text-anchor="middle">${v}</text>`;});
+    s+=`<line x1="${x(2025)}" x2="${x(2025)}" y1="${T}" y2="${H-B}" stroke="rgba(255,209,0,.55)" stroke-dasharray="5 6"/>`;
+    s+=`<text x="${x(2025)+10}" y="${T+14}" style="fill:var(--gold);font-size:14px">Projected</text>`;
+    const rows=D.wiche.map((r,k)=>{const idx=r.v.map(u=>100*u/r.v[i25]); return {n:r.n, sub:r.sub, v:idx, c:cols[k], end:idx[idx.length-1]};});
+    rows.forEach(r=>{r.ye=y(r.end); r.yl=r.ye;});
+    const ord=rows.slice().sort((a,b)=>a.ye-b.ye);
+    for(let i=1;i<ord.length;i++) if(ord[i].yl<ord[i-1].yl+26) ord[i].yl=ord[i-1].yl+26;
+    rows.forEach((r,k)=>{const d=r.v.slice(i0).map((u,i)=>(i?'L':'M')+x(x0+i).toFixed(1)+','+y(u).toFixed(1)).join('');
+      const t=.35+k*.22, w=r.n==='Vermont'?4.5:3.2;
+      s+=`<path class="draw" pathLength="1" style="${dl(t)};stroke-width:${w}px" d="${d}" stroke="${r.c}"/>`;
+      s+=`<g class="late" style="${dl(t+1.6)}"><circle cx="${x(x1)}" cy="${r.ye}" r="4.5" fill="${r.c}"/>`;
+      s+=`<line x1="${x(x1)+8}" y1="${r.ye}" x2="${x(x1)+30}" y2="${r.yl}" stroke="${r.c}" stroke-opacity=".55"/>`;
+      s+=`<text x="${x(x1)+38}" y="${r.yl+6}" style="font-size:17px;fill:${r.c};font-weight:600">${r.n}${r.sub?` <tspan style="font-weight:400;fill:var(--muted);font-size:14px">${r.sub}</tspan>`:''}</text>`;
+      const pc=Math.round(10*(r.end-100))/10;
+      s+=`<text x="${W-6}" y="${r.yl+6}" text-anchor="end" style="font-size:17px;fill:${r.c};font-weight:600">${pc>0?'+':'−'}${Math.abs(pc).toFixed(0)}%</text></g>`;});
+    set('feeders', s+'</svg>');
+  })();
+
+  /* 4. Beta partner, held-out year: actual yield by decile (bars) against predicted (dots) */
+  (function(){
+    const a=D.beta.dec_actual, p=D.beta.dec_pred, W=1000, H=470, L=60, R=20, T=46, B=60, n=a.length, max=60;
+    const step=(W-L-R)/n, bw=step*.58, y=v=>T+(max-v)/max*(H-T-B);
+    let s=svg(W,H)+`<text x="${L}" y="16" class="cap">Held-out year: share who enrolled, by tenth of predicted yield</text>`;
+    [0,20,40,60].forEach(t=>{s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-12}" y="${y(t)+5}" text-anchor="end">${t}%</text>`;});
+    a.forEach((v,i)=>{const cx=L+step*(i+.5), hi=i===n-1||i===0;
+      s+=`<rect class="bar" style="${dl(.3+i*.08)}" x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="2" fill="${i===n-1?GREEN:'rgba(127,209,170,.42)'}"/>`;
+      s+=`<text x="${cx}" y="${H-B+26}" text-anchor="middle" style="font-size:15px">${i+1}</text>`;
+      s+=`<circle class="dot" style="${dl(1.2+i*.08)}" cx="${cx}" cy="${y(p[i])}" r="8" fill="${GOLD}" stroke="#123E4A" stroke-width="2.5"/>`;
+      if(hi) s+=`<text class="late val" style="${dl(1.9)};font-size:28px;fill:#fff" x="${cx}" y="${y(Math.max(v,p[i]))-20}" text-anchor="middle">${v.toFixed(0)}%</text>`;});
+    s+=`<text x="${L+(W-L-R)/2}" y="${H-8}" text-anchor="middle" style="font-size:14px">Lowest predicted yield  →  highest</text>`;
+    s+=`<g class="late" style="${dl(2.1)}"><rect x="${L+16}" y="${T+10}" width="16" height="16" rx="2" fill="rgba(127,209,170,.6)"/><text x="${L+40}" y="${T+24}" style="font-size:15px;fill:#fff">Actually enrolled</text>`;
+    s+=`<circle cx="${L+24}" cy="${T+46}" r="7" fill="${GOLD}"/><text x="${L+40}" y="${T+51}" style="font-size:15px;fill:#fff">Predicted before the outcome</text></g>`;
+    set('decile', s+'</svg>');
+  })();
+})();
+
+/* ------------------------------------------------------------------ in-slide steps */
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], hint=document.getElementById('stephint');
+  const cur=()=>document.querySelector('.slide.active'), max=sl=>+(sl.dataset.steps||0);
+  function apply(sl){const n=max(sl); if(!n){hint.classList.remove('show'); return;}
+    const k=+(sl.dataset.step||0);
+    sl.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on', +e.dataset.s<=k));
+    hint.textContent=k<n?'→ for the next one · '+k+' of '+n:''; hint.classList.toggle('show',k<n);}
+  let last=-1;
+  new MutationObserver(()=>{const sl=cur(); if(!sl) return; const i=slides.indexOf(sl); if(i===last) return;
+    sl.dataset.step=(i<last)?max(sl):0; last=i; apply(sl);})
+    .observe(document.getElementById('deck'),{subtree:true,attributes:true,attributeFilter:['class']});
+  function step(d,e){const sl=cur(); if(!sl||!max(sl)) return;
+    const k=+(sl.dataset.step||0), n=max(sl);
+    if(d>0&&k<n) sl.dataset.step=k+1; else if(d<0&&k>0) sl.dataset.step=k-1; else return;
+    apply(sl); e.preventDefault(); e.stopImmediatePropagation();}
+  document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) step(1,e);
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) step(-1,e);},true);
+  document.addEventListener('click',e=>{if(e.target.closest('a')) return; step(e.clientX<window.innerWidth*.22?-1:1,e);},true);
+})();
+
+/* ------------------------------------------------------------------ slide runtime */
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], bar=document.getElementById('bar'),
+        counter=document.getElementById('counter'), deck=document.getElementById('deck');
+  let i=0;
+  function show(n){n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(s=>s.classList.remove('active')); void slides[n].offsetWidth; slides[n].classList.add('active'); i=n;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    counter.textContent=String(i+1).padStart(2,'0')+' / '+slides.length;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));}
+  function fit(){deck.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')';}
+  document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey) return;
+    switch(e.key){
+      case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ': e.preventDefault(); show(i+1); break;
+      case 'ArrowLeft':case 'ArrowUp':case 'PageUp': e.preventDefault(); show(i-1); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(slides.length-1); break;
+      case 'f':case 'F': e.preventDefault(); document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); break;}});
+  document.addEventListener('click',e=>{if(e.target.closest('a')) return; show(e.clientX<innerWidth*.22?i-1:i+1);});
+  let x0=null;
+  document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null) return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>45) show(i+(dx<0?1:-1)); x0=null;},{passive:true});
+  addEventListener('resize',fit); document.addEventListener('fullscreenchange',fit); fit();
+  const start=parseInt((location.hash||'#1').slice(1),10); show(isNaN(start)?0:start-1);
+})();
+
+</script>
+</body>
+</html>
