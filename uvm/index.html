@@ -440,7 +440,6 @@ svg.chart .dot{transform-box:fill-box;transform-origin:center}
       s+=`<text class="late val" style="${dl(1.0+i*.07)};font-size:${last?24:18}px;fill:${last?GOLD:CREAM}" x="${cx}" y="${y(r.admits)-12}" text-anchor="middle">${r.yield.toFixed(0)}%</text>`;});
     const x24=L+step*(n-2);
     s+=`<line x1="${x24}" x2="${x24}" y1="${T}" y2="${H-B}" stroke="rgba(247,245,239,.35)" stroke-dasharray="4 6"/>`;
-    s+=`<text x="${x24+8}" y="${H-B-10}" style="font-size:13px;fill:#123E4A;font-weight:700">CDS →</text>`;
     set('funnel', s+'</svg>');
   })();
 
