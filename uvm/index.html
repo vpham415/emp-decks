@@ -301,6 +301,37 @@ svg.chart .dot{transform-box:fill-box;transform-origin:center}
   <div class="src">UVM CDS 2025-26: C1 (yields, EMP arithmetic), B22 (89.36% of the Fall 2024 cohort enrolled in Fall 2025; 89.24% a year earlier, CDS 2024-25), C7 (application essay and recommendations rated “Important”).</div>
 </section>
 
+<!-- 8 ............................................................ beta results -->
+<section class="slide">
+  <div class="brandmark">Evidence</div>
+  <div class="eyebrow anim">An EMP beta partner · measured on years the models never saw</div>
+  <h2 class="anim">How did the models perform?</h2>
+  <div class="body" style="gap:44px">
+    <div class="col" style="flex:1.05"><div data-chart="decile"></div></div>
+    <div class="col" style="flex:0 0 40%">
+      <div class="cards two" style="gap:16px">
+        <div class="card anim d2" style="padding:22px 20px"><div class="who">Yield ranking</div><div class="big">46% vs 1%</div><p>enrolled in the top and bottom tenth of predicted yield</p></div>
+        <div class="card anim d3" style="padding:22px 20px"><div class="who">Class-size forecast</div><div class="big">within 6%</div><p>of the actual class; the school’s old score was <b>42%</b> too high</p></div>
+        <div class="card anim d4" style="padding:22px 20px"><div class="who">First-year GPA</div><div class="big">89%</div><p>of predictions within one grade point (59% within half), for <b>1.7×</b> as many applicants</p></div>
+        <div class="card g anim d5" style="padding:22px 20px"><div class="who">Class shaping, simulated</div><div class="big" style="color:var(--green-soft)">15% → 31%</div><p>yield at the same class size, admit rate 90% → 42%</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">An EMP beta partner, unnamed; percentages only. Yield: trained on four cycles, tested on the next (area under the curve 0.78). Class size: model trained on four cycles, projected the fifth within 5.7%; old score 42% over on the same class. GPA: trained on three entering classes, tested on the fourth; badly missed predictions about 30% fewer than the prior approach. Before go-live at UVM we run the same tests on UVM’s history and show you the agreement first.</div>
+</section>
+
+<!-- 9 ............................................................ live demo -->
+<section class="slide field plain">
+  <div class="eyebrow anim">Live demonstration</div>
+  <h1 class="anim" style="max-width:20ch">The Class Shaper and the application reader</h1>
+  <div class="rule anim"></div>
+  <ul class="points" style="max-width:62ch">
+    <li class="anim d2"><b>Class Shaper.</b> Set a minimum and maximum share of the class for each group (out-of-state, high ability, income, first-generation, and programs such as Engineering, Business, Arts &amp; Sciences and Nursing/Health) and see the admit class that meets them.</li>
+    <li class="anim d3"><b>Predicted enrollees and first-year GPA</b> for every admit, so the trade-offs show before decisions go out.</li>
+    <li class="anim d4"><b>Application reader.</b> A briefing for each file, filtered and sorted the way your readers work.</li>
+  </ul>
+</section>
+
 <!-- 6 ............................................................ plan -->
 <section class="slide" data-steps="6">
   <div class="brandmark">The plan</div>
@@ -336,37 +367,6 @@ svg.chart .dot{transform-box:fill-box;transform-origin:center}
       <div class="card g anim d3"><div class="who">Equity, raised up front</div><h3>Polish is not merit</h3><p>A short, plain letter from an under-resourced high school is not a weak file. We test score gaps by school type before anything goes live, and the AI never makes an admission decision.</p></div>
     </div>
   </div>
-</section>
-
-<!-- 8 ............................................................ beta results -->
-<section class="slide">
-  <div class="brandmark">Evidence</div>
-  <div class="eyebrow anim">An EMP beta partner · measured on years the models never saw</div>
-  <h2 class="anim">How did the models perform?</h2>
-  <div class="body" style="gap:44px">
-    <div class="col" style="flex:1.05"><div data-chart="decile"></div></div>
-    <div class="col" style="flex:0 0 40%">
-      <div class="cards two" style="gap:16px">
-        <div class="card anim d2" style="padding:22px 20px"><div class="who">Yield ranking</div><div class="big">46% vs 1%</div><p>enrolled in the top and bottom tenth of predicted yield</p></div>
-        <div class="card anim d3" style="padding:22px 20px"><div class="who">Class-size forecast</div><div class="big">within 6%</div><p>of the actual class; the school’s old score was <b>42%</b> too high</p></div>
-        <div class="card anim d4" style="padding:22px 20px"><div class="who">First-year GPA</div><div class="big">89%</div><p>of predictions within one grade point (59% within half), for <b>1.7×</b> as many applicants</p></div>
-        <div class="card g anim d5" style="padding:22px 20px"><div class="who">Class shaping, simulated</div><div class="big" style="color:var(--green-soft)">15% → 31%</div><p>yield at the same class size, admit rate 90% → 42%</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="src">An EMP beta partner, unnamed; percentages only. Yield: trained on four cycles, tested on the next (area under the curve 0.78). Class size: model trained on four cycles, projected the fifth within 5.7%; old score 42% over on the same class. GPA: trained on three entering classes, tested on the fourth; badly missed predictions about 30% fewer than the prior approach. Before go-live at UVM we run the same tests on UVM’s history and show you the agreement first.</div>
-</section>
-
-<!-- 9 ............................................................ live demo -->
-<section class="slide field plain">
-  <div class="eyebrow anim">Live demonstration</div>
-  <h1 class="anim" style="max-width:20ch">The Class Shaper and the application reader</h1>
-  <div class="rule anim"></div>
-  <ul class="points" style="max-width:62ch">
-    <li class="anim d2"><b>Class Shaper.</b> Set a minimum and maximum share of the class for each group (out-of-state, high ability, income, first-generation, and programs such as Engineering, Business, Arts &amp; Sciences and Nursing/Health) and see the admit class that meets them.</li>
-    <li class="anim d3"><b>Predicted enrollees and first-year GPA</b> for every admit, so the trade-offs show before decisions go out.</li>
-    <li class="anim d4"><b>Application reader.</b> A briefing for each file, filtered and sorted the way your readers work.</li>
-  </ul>
 </section>
 
 <!-- 10 ........................................................... security -->
